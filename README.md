@@ -142,6 +142,32 @@ For a new version, update `package.json`, run the checks, and create an npm tarb
 
 The artwork was generated from a supplied yellow octopus reference. Python processing removed the generated background and aligned the animation frames. The installed pet consists of its manifest and image; animation behavior is supplied by the app.
 
+## Use Ozwell as a Grok Bot avatar
+
+A ready-made square avatar GIF is included at `preview/ozwell-avatar.gif`. It is **256 × 256** pixels, uses a transparent background, loops forever, and is about **646 KB**, which is under Grok Bot's **5 MB** picture limit. Grok Bot accepts png, jpg, webp, gif, and svg files.
+
+![Ozwell Grok Bot avatar](preview/ozwell-avatar.gif)
+
+Download the GIF and ask your Grok Bot to set it as its profile picture. The bot can set its own avatar from a file.
+
+### How it was made
+
+The frame order and timing come from `preview/ozwell.gif`. Each frame is taken from the matching **192 × 208** cell in the transparent `ozwell/spritesheet.png` sheet. The preview caption bar is dropped. Cells are padded to a square (not cropped or stretched), scaled to 256 × 256, and optimized with `gifsicle -O3`.
+
+To regenerate the GIF, install Python 3, Pillow, and gifsicle, then run:
+
+```sh
+python3 scripts/make-avatar-gif.py
+```
+
+On Windows:
+
+```powershell
+py -3 scripts/make-avatar-gif.py
+```
+
+The script writes `preview/ozwell-avatar.gif`.
+
 ## Official documentation
 
 - [Pets](https://learn.chatgpt.com/docs/pets)
